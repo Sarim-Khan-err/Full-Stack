@@ -8,6 +8,7 @@ Course tasks are organized in their own folders. Lab solutions use standalone Ja
 - [Lab Task 5 — CampusFlow JavaScript Tasks](labtask%205/)
 - [Lab Task 6 — Async/Await and Promise.all](labtask%206/)
 - [Lab 9 — Fitcheck NestJS request pipeline](Lab%209/) — middleware, guard, interceptor, pipes and exception filter.
+- [Lab 10 — Fitcheck with PostgreSQL](Lab%2010/) — TypeORM entities, migration, seed and db scripts.
 
 ## Assignments
 
