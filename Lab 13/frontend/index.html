@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/><link href="vendor/bootstrap.min.css" rel="stylesheet"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>FITCHECK — Everyday, considered.</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&amp;display=swap" rel="stylesheet"/>
+<link href="css/style.css" rel="stylesheet"/>
+</head>
+<body>
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg sticky-top py-3" style="background:var(--cream)">
+<div class="container">
+<a class="navbar-brand brand" href="#" onclick="go('home');return false">FIT<span></span>CHECK</a>
+<button aria-controls="nv" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler border-0" data-bs-target="#nv" data-bs-toggle="collapse"><span class="navbar-toggler-icon"></span></button>
+<div class="collapse navbar-collapse" id="nv">
+<ul class="navbar-nav mx-auto fw-bold">
+<li class="nav-item"><a class="nav-link" href="#" onclick="go('home','shop');return false">Shop</a></li>
+<li class="nav-item"><a class="nav-link" href="#" onclick="go('home','reviews');return false">Reviews</a></li>
+</ul>
+<div class="d-flex align-items-center gap-2" id="authBox"></div>
+<button class="btn pill ms-lg-2 mt-2 mt-lg-0" onclick="go('cart')">Cart <span class="badge badge-cart rounded-pill" id="cartCount">0</span></button>
+</div>
+</div>
+</nav>
+<main class="container pb-5">
+<!-- HOME VIEW -->
+<div class="view on" id="v-home">
+<!-- HERO -->
+<section class="hero p-4 p-md-5 d-flex align-items-center mt-2">
+
+<div class="content ps-md-4 col-lg-7">
+<span class="tag mb-3 d-inline-block">THE EVERYDAY COLLECTION / 01</span>
+<h1>Everyday.<br/>Considered.</h1>
+<p class="fs-5 mt-3 col-md-10">Relaxed silhouettes. Quiet detail. Pieces that feel like you, wherever the day goes.</p>
+<a class="btn btn-ink btn-lg mt-2" href="#shop" onclick="go('home','shop');return false">Shop the drop</a>
+</div>
+<figure class="hero-look"><img alt="Fitcheck studio collection: charcoal hoodie, olive cargos, chocolate tee and relaxed denim" height="1250" src="assets/fitcheck/generated/hero.png" width="1000"/><figcaption class="tag">LESS NOISE. MORE YOU.</figcaption></figure></section>
+<div class="marquee my-4"><div>CONSIDERED ESSENTIALS · RELAXED BY DESIGN · FREE DELIVERY OVER Rs. 8000 · CONSIDERED ESSENTIALS · RELAXED BY DESIGN · FREE DELIVERY OVER Rs. 8000 · </div></div>
+<!-- PRODUCT LISTING -->
+<section class="pt-4" id="shop">
+<h2 class="sec-title text-center mb-1">The everyday edit</h2>
+<p class="text-center mb-4">Eight pieces. One point of view.</p>
+<div class="d-flex flex-wrap justify-content-center gap-2 mb-4" id="filters"></div>
+<div class="row g-4" id="products"></div>
+</section>
+<!-- REVIEWS -->
+<section class="pt-5 mt-4" id="reviews">
+<h2 class="sec-title text-center mb-4">Worn on repeat</h2>
+<div class="row g-4" id="reviewList"></div>
+<div class="panel mt-4 col-lg-6 mx-auto">
+<h5 class="fw-bold">Leave a review</h5>
+<form class="row g-2" id="revForm">
+<div class="col-md-8"><input aria-label="Your name" class="form-control" id="rvName" placeholder="Your name" required=""/></div>
+<div class="col-md-4"><select aria-label="rvStars" class="form-select" id="rvStars"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></div>
+<div class="col-12"><textarea aria-label="How was the fit?" class="form-control" id="rvText" placeholder="How was the fit?" required="" rows="2"></textarea></div>
+<div class="col-12"><button class="btn btn-ink">Post review</button></div>
+</form>
+</div>
+</section>
+</div>
+<!-- CART VIEW -->
+<div class="view" id="v-cart">
+<h2 class="sec-title mt-3">Your cart</h2>
+<div class="row g-4">
+<div class="col-lg-8"><div class="panel" id="cartItems"></div></div>
+<div class="col-lg-4"><div class="panel" id="cartSummary" style="background:var(--peach)"></div></div>
+</div>
+</div>
+<!-- CHECKOUT VIEW -->
+<div class="view" id="v-checkout">
+<h2 class="sec-title mt-3">Checkout</h2>
+<div class="row g-4">
+<div class="col-lg-7">
+<form class="panel needs-validation" id="coForm" novalidate="">
+<h5 class="fw-bold mb-3">Delivery details</h5>
+<div class="row g-3">
+<div class="col-md-6"><label class="form-label" for="coName">Full name</label><input aria-label="coName" class="form-control" id="coName" required=""/></div>
+<div class="col-md-6"><label class="form-label" for="coPhone">Phone</label><input aria-label="coPhone" class="form-control" id="coPhone" pattern="[0-9+\- ]{10,15}" required=""/></div>
+<div class="col-12"><label class="form-label" for="coAddr">Address</label><input aria-label="coAddr" class="form-control" id="coAddr" required=""/></div>
+<div class="col-md-6"><label class="form-label" for="coCity">City</label><input aria-label="coCity" class="form-control" id="coCity" required=""/></div>
+<div class="col-md-6"><label class="form-label" for="coPay">Payment</label>
+<select aria-label="coPay" class="form-select" id="coPay"><option>Cash on delivery</option><option>Card</option><option>Easypaisa / JazzCash</option></select></div>
+</div>
+<button class="btn btn-ink btn-lg mt-4 w-100">Place order</button>
+</form>
+</div>
+<div class="col-lg-5"><div class="panel" id="coSummary" style="background:var(--pink)"></div></div>
+</div>
+</div>
+</main>
+<footer class="text-center py-5 mt-5">
+<div class="brand fs-2" style="color:var(--lime)!important">FIT<span></span>CHECK</div>
+<p class="mb-0 mt-2 small">FITCHECK — Everyday, considered. Concept store · AI-generated collection imagery.</p>
+</footer>
+<!-- AUTH MODAL -->
+<div class="modal fade" id="authModal" tabindex="-1">
+<div class="modal-dialog modal-dialog-centered"><div class="modal-content p-3"><button aria-label="Close sign in" class="btn-close ms-auto" data-bs-dismiss="modal" type="button"></button><p class="small text-secondary mt-2">Browser-only classroom demo. Use made-up credentials.</p>
+<ul class="nav nav-pills mb-3 justify-content-center">
+<li class="nav-item"><button class="nav-link active" data-bs-target="#tLogin" data-bs-toggle="pill" id="btnLoginTab">Login</button></li>
+<li class="nav-item"><button class="nav-link" data-bs-target="#tSignup" data-bs-toggle="pill" id="btnSignupTab">Sign up</button></li>
+</ul>
+<div class="tab-content">
+<form class="tab-pane fade show active" id="tLogin">
+<input aria-label="Email" class="form-control mb-2" id="lgEmail" placeholder="Email" required="" type="email"/>
+<input aria-label="Password" class="form-control mb-3" id="lgPass" placeholder="Password" required="" type="password"/>
+<div class="text-danger small mb-2" id="lgErr"></div>
+<button class="btn btn-ink w-100">Log in</button>
+</form>
+<form class="tab-pane fade" id="tSignup">
+<input aria-label="Name" class="form-control mb-2" id="suName" placeholder="Name" required=""/>
+<input aria-label="Email" class="form-control mb-2" id="suEmail" placeholder="Email" required="" type="email"/>
+<input aria-label="Password (min 6 characters)" class="form-control mb-3" id="suPass" minlength="6" placeholder="Password (min 6 characters)" required="" type="password"/>
+<div class="text-danger small mb-2" id="suErr"></div>
+<button class="btn btn-lime w-100 py-2">Create account</button>
+</form>
+</div>
+</div></div>
+</div>
+<!-- ORDER MODAL -->
+<div class="modal fade" id="doneModal" tabindex="-1">
+<div class="modal-dialog modal-dialog-centered"><div class="modal-content p-4 text-center">
+<h2 class="sec-title" style="font-size:3rem">Order placed <span class="dot"></span></h2>
+<p id="doneMsg"></p>
+<button class="btn btn-ink" data-bs-dismiss="modal" onclick="go('home')">Keep shopping</button>
+</div></div>
+</div>
+<!-- TOAST -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+<div class="toast text-bg-dark border-0 rounded-4" id="toast"><div class="toast-body fw-bold" id="toastMsg"></div></div>
+</div>
+<script src="vendor/bootstrap.bundle.min.js"></script>
+<script src="vendor/axios.min.js"></script>
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

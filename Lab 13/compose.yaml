@@ -1,0 +1,46 @@
+# The whole store: docker compose up -d --build --wait
+name: fitcheck
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Copy .env.example to .env first}
+      POSTGRES_DB: fitcheck
+    volumes:
+      - db-data:/var/lib/postgresql/data # keeps the data when the container is replaced
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "fitcheck"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  backend:
+    image: ghcr.io/sarim-khan-err/fitcheck-backend:${TAG:-latest}
+    build: ./backend
+    init: true
+    environment:
+      DB_HOST: db # the service name is the address inside Docker
+      DB_USER: postgres
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_NAME: fitcheck
+      ADMIN_KEY: ${ADMIN_KEY:?Copy .env.example to .env first}
+      TRACE: "false"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  frontend:
+    image: ghcr.io/sarim-khan-err/fitcheck-frontend:${TAG:-latest}
+    build: ./frontend
+    ports:
+      - "${WEB_PORT:-8080}:8080" # the only port open to the outside
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  db-data:

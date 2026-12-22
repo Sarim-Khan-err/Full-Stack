@@ -1,0 +1,129 @@
+# CI/CD pipeline for the Fitcheck store (Lab 13).
+#
+#   pull request:  test -> build
+#   push to main:  test -> build -> publish -> deploy
+#
+# Each job starts only if the one before it passed.
+name: Fitcheck store CI/CD
+
+on:
+  push:
+    branches: [main]
+    paths: ["Lab 13/**", ".github/workflows/lab13-store.yml"]
+  pull_request:
+    paths: ["Lab 13/**", ".github/workflows/lab13-store.yml"]
+  workflow_dispatch: # "Run workflow" button on GitHub
+
+permissions:
+  contents: read
+
+# Never run two deployments of the same branch at once.
+concurrency:
+  group: fitcheck-${{ github.ref }}
+
+env:
+  TAG: ${{ github.sha }} # every image is named after the commit it was built from
+  DB_PASSWORD: ci-only-password # used by temporary databases that are deleted after the run
+  ADMIN_KEY: ci-only-key
+
+defaults:
+  run:
+    working-directory: Lab 13
+
+jobs:
+  # ---------- CI ----------
+  test:
+    name: 1. Test the code
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_PASSWORD: ci-only-password
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -h 127.0.0.1" --health-interval 3s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: Lab 13/backend/package-lock.json
+      - name: Check the frontend JavaScript for syntax errors
+        run: node --check frontend/js/api.js && node --check frontend/js/app.js
+      - name: Install backend packages
+        run: npm ci
+        working-directory: Lab 13/backend
+      - name: Test the API with a real PostgreSQL
+        run: npm test
+        working-directory: Lab 13/backend
+        env:
+          REQUIRE_DB: "true"
+
+  build:
+    name: 2. Build, check and publish the images
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the Docker images
+        run: docker compose build
+      - name: Start the store from those images
+        run: docker compose up -d --no-build --wait --wait-timeout 120
+      - name: Check that the store works
+        run: node smoke-test.mjs http://localhost:8080 --full
+      - name: Show logs if something failed
+        if: failure()
+        run: docker compose logs
+      # Pull requests stop here: only code on main is published.
+      - name: Log in to GitHub Container Registry
+        if: github.ref == 'refs/heads/main'
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Publish the images
+        if: github.ref == 'refs/heads/main'
+        run: docker compose push backend frontend
+
+  # ---------- CD ----------
+  deploy:
+    name: 3. Deploy the published images
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: staging
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      # A clean machine that never built the code: it can only use the published images.
+      # GitHub deletes this machine after the job, so this is a staging deployment.
+      - name: Download the images
+        run: docker compose pull
+      - name: Deploy
+        run: docker compose up -d --no-build --wait --wait-timeout 120
+      - name: Check the deployment
+        run: node smoke-test.mjs http://localhost:8080 --full
+      - name: Show logs if something failed
+        if: failure()
+        run: docker compose logs
+      - name: Mark this version as latest
+        run: |
+          for app in backend frontend; do
+            image=ghcr.io/sarim-khan-err/fitcheck-$app
+            docker buildx imagetools create -t "$image:latest" "$image:$TAG"
+          done

@@ -10,6 +10,7 @@ Course tasks are organized in their own folders. Lab solutions use standalone Ja
 - [Lab 9 — Fitcheck NestJS request pipeline](Lab%209/) — middleware, guard, interceptor, pipes and exception filter.
 - [Lab 10 — Fitcheck with PostgreSQL](Lab%2010/) — TypeORM entities, migration, seed and db scripts.
 - [Lab 12 — Fitcheck frontend and backend linked with axios](Lab%2012/) — separate frontend, axios API layer and CORS.
+- [Lab 13 — Fitcheck with Docker and CI/CD](Lab%2013/) — Docker images, Compose deployment and a GitHub Actions pipeline.
 
 ## Assignments
 
