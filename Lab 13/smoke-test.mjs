@@ -24,7 +24,9 @@ assert.equal((await send('POST', '/api/products', { n: 'x', cat: 'x', p: 1 })).s
 console.log('OK  products cannot be changed without the admin key');
 
 if (process.argv.includes('--full')) {
-  const reply = await send('POST', '/api/orders', { email: 'smoke@example.com', items: { [products[0].id]: 2 } });
+  const { id, d } = products[0];
+  const item = `${id}|${d.sizes[0]}|${d.colors[0].n}`; // for example "1|S|Charcoal"
+  const reply = await send('POST', '/api/orders', { email: 'smoke@example.com', items: { [item]: 2 } });
   const order = await reply.json();
   assert.equal(reply.status, 201);
   const saved = await (await fetch(`${base}/api/orders/${order.id}`)).json();

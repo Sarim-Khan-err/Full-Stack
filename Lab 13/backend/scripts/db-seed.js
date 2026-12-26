@@ -8,7 +8,7 @@ const { products, reviews } = require('../seed.json');
 async function seed(db) {
   await db.transaction(async manager => {
     await manager.query('TRUNCATE "orders", "carts", "reviews", "products" RESTART IDENTITY');
-    await manager.getRepository(Product).insert(products.map(({ n, cat, p, k }) => ({ n, cat, p, k })));
+    await manager.getRepository(Product).insert(products.map(({ n, cat, p, k, d }) => ({ n, cat, p, k, d })));
     await manager.getRepository(Review).insert(reviews);
   });
   return { products: products.length, reviews: reviews.length };

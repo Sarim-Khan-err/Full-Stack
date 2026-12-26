@@ -77,3 +77,12 @@ push -> 1. test -> 2. build images -> check -> publish -> 3. deploy -> check -> 
 - `api.js` calls `/api` instead of `http://localhost:3005/api`, so the same image works at any address.
 - `db-seed.js --if-empty` adds the catalog only once, so a new deployment never deletes orders.
 - With `REQUIRE_DB=true` the test fails without a database. Before, it was skipped, and the pipeline would have passed without testing.
+
+## Product pages
+
+Click a product to open its page: description, colours (the photo changes), sizes, quantity and a size guide in cm or inches.
+
+- The details are in a new `d` column (`jsonb`) in the `products` table. The migration `AddProductDetails` adds it on the next deployment and keeps existing orders.
+- A cart line is saved as `productId|size|colour`, for example `1|M|Olive`, so two sizes of one product are two lines.
+- The backend checks every size and colour against the table and refuses one that is not sold.
+- The extra colour photos (`*-olive.jpg` and so on) are recoloured copies of the original product photos.

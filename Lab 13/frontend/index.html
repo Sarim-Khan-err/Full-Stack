@@ -60,6 +60,8 @@
 </div>
 </section>
 </div>
+<!-- PRODUCT VIEW (filled by renderProduct in app.js) -->
+<div class="view" id="v-product"></div>
 <!-- CART VIEW -->
 <div class="view" id="v-cart">
 <h2 class="sec-title mt-3">Your cart</h2>
@@ -116,6 +118,13 @@
 <button class="btn btn-lime w-100 py-2">Create account</button>
 </form>
 </div>
+</div></div>
+</div>
+<!-- SIZE GUIDE MODAL -->
+<div aria-labelledby="guideTitle" class="modal fade" id="guideModal" tabindex="-1">
+<div class="modal-dialog modal-dialog-centered"><div class="modal-content p-4">
+<div class="d-flex align-items-start mb-3"><h3 class="mb-0" id="guideTitle">Size guide</h3><button aria-label="Close size guide" class="btn-close ms-auto" data-bs-dismiss="modal" type="button"></button></div>
+<div id="guideBody"></div>
 </div></div>
 </div>
 <!-- ORDER MODAL -->

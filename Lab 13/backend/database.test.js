@@ -59,6 +59,13 @@ test('Fitcheck stores everything in PostgreSQL', async t => {
     assert.equal(typeof products.body[0].p, 'number');
     assert.equal((await call('GET', '/api/reviews')).body.length, 3);
 
+    // Every product has details, and its size guide covers each size
+    for (const { n, d } of products.body) {
+      assert.ok(d.desc && d.colors.length, n);
+      assert.deepEqual(d.guide.rows.map(r => r[0]), d.sizes, n);
+      for (const r of d.guide.rows) assert.equal(r.length, d.guide.cols.length + 1, n);
+    }
+
     // CRUD on products (admin) -> rows in the table
     const created = await call('POST', '/api/products', { n: 'DB Tee', cat: 'Tees', p: 2200 }, ADMIN);
     assert.equal(created.status, 201);
@@ -69,9 +76,14 @@ test('Fitcheck stores everything in PostgreSQL', async t => {
     assert.equal((await call('GET', '/api/products/999')).status, 404);
 
     // Cart saved as jsonb, order priced from the table, cart cleared in the same transaction
-    assert.equal((await call('PUT', '/api/carts/demo', { items: { 1: 2 } })).status, 200);
+    assert.equal((await call('PUT', '/api/carts/demo', { items: { '1|M|Olive': 2 } })).status, 200);
     assert.equal((await call('PUT', '/api/carts/demo', { items: { 777: 1 } })).status, 400);
-    const order = await call('POST', '/api/orders', { email: 'demo@example.com', items: { 1: 2 }, cartId: 'demo', total: 1 });
+    // A size or colour that is not sold, or a missing choice, is refused
+    for (const key of ['1|XXS|Olive', '1|M|Purple', '1', '1|M']) {
+      assert.equal((await call('PUT', '/api/carts/demo', { items: { [key]: 1 } })).status, 400, key);
+    }
+    // The same product in two sizes is two lines, and both are priced
+    const order = await call('POST', '/api/orders', { email: 'demo@example.com', items: { '1|M|Olive': 1, '1|L|Sand': 1 }, cartId: 'demo', total: 1 });
     assert.equal(order.status, 201);
     assert.equal(order.body.total, 9000);
     assert.deepEqual((await call('GET', '/api/carts/demo')).body.items, {});

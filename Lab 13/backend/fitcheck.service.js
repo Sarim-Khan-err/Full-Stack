@@ -43,7 +43,7 @@ class FitcheckService {
   async update(resource, id, body) {
     trace('service', `update ${resource} ${id} (UPDATE)`);
     if (resource === 'carts') {
-      await this.assertProductsExist(this.repos.products, body.items);
+      await this.readItems(this.repos.products, body.items);
       return this.repos.carts.save({ id, items: body.items }); // upsert by primary key
     }
     const repo = this.repos[resource];
@@ -58,22 +58,34 @@ class FitcheckService {
     if (!result.affected && resource !== 'carts') throw new NotFoundException('Record not found');
   }
 
-  async assertProductsExist(productRepo, items) {
-    const ids = Object.keys(items).map(Number);
-    if (!ids.length) return [];
-    const found = await productRepo.findBy({ id: In(ids) });
-    if (found.length !== ids.length) throw new BadRequestException('Invalid product or quantity');
-    return found;
+  // Turns { "1|M|Olive": 2 } into [{ product, quantity }] and checks every choice
+  // against the products table, so nobody can order a size or colour that is not sold.
+  async readItems(productRepo, items) {
+    const lines = Object.entries(items).map(([key, quantity]) => {
+      const [id, size, color] = key.split('|');
+      return { id: Number(id), size, color, quantity };
+    });
+    if (!lines.length) return [];
+    const products = await productRepo.findBy({ id: In(lines.map(line => line.id)) });
+    return lines.map(({ id, size, color, quantity }) => {
+      const product = products.find(p => p.id === id);
+      if (!product) throw new BadRequestException('Invalid product or quantity');
+      const valid = product.d
+        ? product.d.sizes.includes(size) && product.d.colors.some(c => c.n === color)
+        : size === undefined;
+      if (!valid) throw new BadRequestException(`Choose an available size and colour for ${product.n}`);
+      return { product, quantity };
+    });
   }
 
   // Prices come from the products table, never from the client. Saving the order and
   // clearing the cart happen in one database transaction: both succeed or neither does.
   placeOrder({ email, items, cartId }) {
     return this.dataSource.transaction(async manager => {
-      const products = await this.assertProductsExist(manager.getRepository(Product), items);
+      const lines = await this.readItems(manager.getRepository(Product), items);
       let subtotalInCents = 0;
-      for (const product of products) {
-        subtotalInCents += Math.round(product.p * 100) * items[product.id];
+      for (const { product, quantity } of lines) {
+        subtotalInCents += Math.round(product.p * 100) * quantity;
       }
       const subtotal = subtotalInCents / 100;
       const shipping = subtotal >= 8000 ? 0 : 250;

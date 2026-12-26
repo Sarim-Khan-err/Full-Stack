@@ -12,7 +12,8 @@ const Product = new EntitySchema({
     n: { type: 'varchar', length: 120 },            // name
     cat: { type: 'varchar', length: 60 },           // category
     p: { type: 'numeric', precision: 10, scale: 2, transformer: money }, // price
-    k: { type: 'varchar', length: 200, nullable: true } // search keywords
+    k: { type: 'varchar', length: 200, nullable: true }, // search keywords
+    d: { type: 'jsonb', nullable: true }            // details: description, colours, sizes, size guide
   }
 });
 
@@ -32,7 +33,7 @@ const Cart = new EntitySchema({
   tableName: 'carts',
   columns: {
     id: { type: 'varchar', length: 64, primary: true }, // cart id chosen by the browser
-    items: { type: 'jsonb', default: () => "'{}'" }     // { productId: quantity }
+    items: { type: 'jsonb', default: () => "'{}'" }     // { "productId|size|colour": quantity }
   }
 });
 

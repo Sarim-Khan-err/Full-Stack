@@ -5,56 +5,223 @@
       "n": "Oversized Hoodie",
       "cat": "Hoodies",
       "p": 4500,
-      "k": "hoodie,streetwear"
+      "k": "hoodie,streetwear",
+      "d": {
+        "desc": "A heavy, brushed-back hoodie with dropped shoulders and a roomy hood. Washed for a soft, worn-in feel from the first day.",
+        "points": ["Dropped shoulders", "Kangaroo pocket", "Ribbed cuffs and hem"],
+        "fabric": "80% cotton, 20% polyester fleece. Machine wash cold, inside out.",
+        "fit": "Oversized. Take your usual size for the look in the photo, or one size down for a closer fit.",
+        "colors": [
+          { "n": "Charcoal", "hex": "#3d3a39", "img": "hoodie.png" },
+          { "n": "Olive", "hex": "#59603f", "img": "hoodie-olive.jpg" },
+          { "n": "Sand", "hex": "#b7a588", "img": "hoodie-sand.jpg" }
+        ],
+        "sizes": ["S", "M", "L", "XL"],
+        "guide": {
+          "cols": ["Chest", "Length", "Sleeve"],
+          "rows": [
+            ["S", 116, 68, 56],
+            ["M", 122, 70, 57],
+            ["L", 128, 72, 58],
+            ["XL", 134, 74, 59]
+          ]
+        }
+      }
     },
     {
       "id": 2,
       "n": "Relaxed Cargo Pants",
       "cat": "Bottoms",
       "p": 5200,
-      "k": "cargo,pants"
+      "k": "cargo,pants",
+      "d": {
+        "desc": "Loose cargos with two deep flap pockets and a gently gathered hem. Made for long days and full pockets.",
+        "points": ["Two flap cargo pockets", "Belt loops and zip fly", "Reinforced knees"],
+        "fabric": "100% cotton twill. Machine wash cold, hang to dry.",
+        "fit": "Relaxed through the leg. Take your usual waist size.",
+        "colors": [
+          { "n": "Olive", "hex": "#4c4a30", "img": "cargo.png" },
+          { "n": "Black", "hex": "#2b2b2c", "img": "cargo-black.jpg" },
+          { "n": "Khaki", "hex": "#a08c6a", "img": "cargo-khaki.jpg" }
+        ],
+        "sizes": ["28", "30", "32", "34", "36"],
+        "guide": {
+          "cols": ["Waist", "Hip", "Inside leg"],
+          "rows": [
+            ["28", 72, 100, 76],
+            ["30", 77, 105, 77],
+            ["32", 82, 110, 78],
+            ["34", 87, 115, 79],
+            ["36", 92, 120, 79]
+          ]
+        }
+      }
     },
     {
       "id": 3,
-      "n": "Heavyweight Ecru Tee",
+      "n": "Heavyweight Tee",
       "cat": "Tees",
       "p": 2200,
-      "k": "graphic,tshirt"
+      "k": "graphic,tshirt",
+      "d": {
+        "desc": "A thick everyday tee that holds its shape. Boxy body, wide sleeves and a tight ribbed neck.",
+        "points": ["Heavy 240 gsm cotton", "Ribbed crew neck", "Twin-stitched hems"],
+        "fabric": "100% cotton jersey. Machine wash cold, do not bleach.",
+        "fit": "Boxy. Take your usual size.",
+        "colors": [
+          { "n": "Ecru", "hex": "#e9e1d3", "img": "tee.png" },
+          { "n": "Black", "hex": "#2a2a2b", "img": "tee-black.jpg" },
+          { "n": "Sage", "hex": "#8d9a7c", "img": "tee-sage.jpg" }
+        ],
+        "sizes": ["S", "M", "L", "XL"],
+        "guide": {
+          "cols": ["Chest", "Length", "Sleeve"],
+          "rows": [
+            ["S", 108, 68, 22],
+            ["M", 114, 70, 23],
+            ["L", 120, 72, 24],
+            ["XL", 126, 74, 25]
+          ]
+        }
+      }
     },
     {
       "id": 4,
-      "n": "Chocolate Rib Baby Tee",
+      "n": "Rib Baby Tee",
       "cat": "Tees",
       "p": 1800,
-      "k": "crop,top,fashion"
+      "k": "crop,top,fashion",
+      "d": {
+        "desc": "A soft ribbed tee with a cropped length and short, neat sleeves. Pairs well with high-waisted denim.",
+        "points": ["Stretch rib", "Cropped length", "Slim crew neck"],
+        "fabric": "95% cotton, 5% elastane. Machine wash cold, dry flat.",
+        "fit": "Fitted and cropped. Go one size up for a looser fit.",
+        "colors": [
+          { "n": "Chocolate", "hex": "#553a2e", "img": "baby-tee.png" },
+          { "n": "Black", "hex": "#29292a", "img": "baby-tee-black.jpg" },
+          { "n": "Rose", "hex": "#b98b84", "img": "baby-tee-rose.jpg" }
+        ],
+        "sizes": ["XS", "S", "M", "L"],
+        "guide": {
+          "cols": ["Chest", "Length", "Sleeve"],
+          "rows": [
+            ["XS", 74, 40, 13],
+            ["S", 79, 42, 14],
+            ["M", 84, 44, 14],
+            ["L", 90, 46, 15]
+          ]
+        }
+      }
     },
     {
       "id": 5,
       "n": "Straight Leg Denim",
       "cat": "Bottoms",
       "p": 5800,
-      "k": "wide,jeans"
+      "k": "wide,jeans",
+      "d": {
+        "desc": "Rigid denim with a straight, easy leg and light fading. The pair you reach for without thinking.",
+        "points": ["High rise", "Classic five pockets", "Full length"],
+        "fabric": "100% cotton denim. Wash inside out, only when needed.",
+        "fit": "Straight and slightly wide. Take your usual waist size.",
+        "colors": [
+          { "n": "Mid blue", "hex": "#4f6f94", "img": "denim.png" },
+          { "n": "Washed black", "hex": "#36373a", "img": "denim-black.jpg" },
+          { "n": "Light blue", "hex": "#9db4cb", "img": "denim-light.jpg" }
+        ],
+        "sizes": ["28", "30", "32", "34", "36"],
+        "guide": {
+          "cols": ["Waist", "Hip", "Inside leg"],
+          "rows": [
+            ["28", 72, 98, 78],
+            ["30", 77, 103, 79],
+            ["32", 82, 108, 80],
+            ["34", 87, 113, 81],
+            ["36", 92, 118, 81]
+          ]
+        }
+      }
     },
     {
       "id": 6,
       "n": "Studio Bomber Jacket",
       "cat": "Jackets",
       "p": 8900,
-      "k": "varsity,jacket"
+      "k": "varsity,jacket",
+      "d": {
+        "desc": "A clean, slightly cropped bomber with full sleeves and a smooth metal zip. Light enough to layer all year.",
+        "points": ["Two-way metal zip", "Side welt pockets", "Ribbed collar, cuffs and hem"],
+        "fabric": "Outer: 100% cotton. Lining: 100% polyester. Dry clean.",
+        "fit": "Relaxed and slightly cropped. Take your usual size.",
+        "colors": [
+          { "n": "Taupe", "hex": "#84705f", "img": "jacket.png" },
+          { "n": "Black", "hex": "#2b2b2c", "img": "jacket-black.jpg" },
+          { "n": "Olive", "hex": "#565d3e", "img": "jacket-olive.jpg" }
+        ],
+        "sizes": ["S", "M", "L", "XL"],
+        "guide": {
+          "cols": ["Chest", "Length", "Sleeve"],
+          "rows": [
+            ["S", 114, 58, 60],
+            ["M", 120, 60, 61],
+            ["L", 126, 62, 62],
+            ["XL", 132, 64, 63]
+          ]
+        }
+      }
     },
     {
       "id": 7,
       "n": "Matte Puffer Vest",
       "cat": "Jackets",
       "p": 6400,
-      "k": "puffer,vest"
+      "k": "puffer,vest",
+      "d": {
+        "desc": "A warm, light vest with a matte finish and a high collar. Goes over a hoodie without feeling bulky.",
+        "points": ["High padded collar", "Two side pockets", "Water-resistant shell"],
+        "fabric": "Shell and filling: 100% polyester. Machine wash cold, gentle.",
+        "fit": "Regular, with room for a layer. Take your usual size.",
+        "colors": [
+          { "n": "Black", "hex": "#232224", "img": "vest.png" },
+          { "n": "Olive", "hex": "#565d3e", "img": "vest-olive.jpg" },
+          { "n": "Cream", "hex": "#cfc4ae", "img": "vest-cream.jpg" }
+        ],
+        "sizes": ["S", "M", "L", "XL"],
+        "guide": {
+          "cols": ["Chest", "Length"],
+          "rows": [
+            ["S", 110, 64],
+            ["M", 116, 66],
+            ["L", 122, 68],
+            ["XL", 128, 70]
+          ]
+        }
+      }
     },
     {
       "id": 8,
-      "n": "Washed Olive Cap",
+      "n": "Washed Cap",
       "cat": "Accessories",
       "p": 1500,
-      "k": "bucket,hat"
+      "k": "bucket,hat",
+      "d": {
+        "desc": "A soft six-panel cap with a curved brim. Garment washed so it looks broken in from the start.",
+        "points": ["Soft, unstructured crown", "Curved brim", "Adjustable strap"],
+        "fabric": "100% cotton twill. Hand wash only.",
+        "fit": "One size, adjusts at the back.",
+        "colors": [
+          { "n": "Olive", "hex": "#4a4a37", "img": "cap.png" },
+          { "n": "Black", "hex": "#2a2a2b", "img": "cap-black.jpg" },
+          { "n": "Stone", "hex": "#b9ab93", "img": "cap-stone.jpg" }
+        ],
+        "sizes": ["One size"],
+        "guide": {
+          "cols": ["Head", "Brim"],
+          "rows": [
+            ["One size", "55-60", 7]
+          ]
+        }
+      }
     }
   ],
   "reviews": [

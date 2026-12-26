@@ -71,12 +71,16 @@ class ReviewBodyPipe {
   }
 }
 
+// A cart line is "productId|size|colour", for example "1|M|Olive".
+// Products without options use just "productId".
+const ITEM_KEY = /^[1-9]\d*(\|[^|]{1,20}\|[^|]{1,40})?$/;
+
 function checkItems(items) {
   if (!items || typeof items !== 'object' || Array.isArray(items)) {
-    throw new BadRequestException('items must map product IDs to quantities');
+    throw new BadRequestException('items must map products to quantities');
   }
   for (const [id, quantity] of Object.entries(items)) {
-    if (!/^[1-9]\d*$/.test(id) || !Number.isSafeInteger(quantity) || quantity < 1) {
+    if (!ITEM_KEY.test(id) || !Number.isSafeInteger(quantity) || quantity < 1) {
       throw new BadRequestException('Invalid product or quantity');
     }
   }

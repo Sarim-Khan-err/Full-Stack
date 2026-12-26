@@ -5,6 +5,7 @@ require('dotenv').config({ path: path.join(__dirname, '..', '.env') });
 const { DataSource } = require('typeorm');
 const { entities } = require('./entities');
 const { CreateFitcheckTables1764700000000 } = require('./migrations/1764700000000-CreateFitcheckTables');
+const { AddProductDetails1764800000000 } = require('./migrations/1764800000000-AddProductDetails');
 
 function connectionOptions(overrides = {}) {
   return {
@@ -15,7 +16,7 @@ function connectionOptions(overrides = {}) {
     password: process.env.DB_PASSWORD || '',
     database: process.env.DB_NAME || 'fitcheck',
     entities,
-    migrations: [CreateFitcheckTables1764700000000],
+    migrations: [CreateFitcheckTables1764700000000, AddProductDetails1764800000000],
     synchronize: false, // tables come from migrations, never auto-changed
     logging: false,
     ...overrides
